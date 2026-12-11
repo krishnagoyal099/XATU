@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime graph stores and uploaded files
+data/relate_store/
+data/phase1_relate_store*
+data/uploads/
+data/*.db
+data/*.db-*
+data/*.json
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+
+# Editors / operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
