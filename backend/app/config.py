@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     sample_docs_dir: Path = PROJECT_ROOT / "data" / "sample_documents"
 
     workspace_name: str = Field(
-        default="KnowBefore Workspace", min_length=1, max_length=120
+        default="XATU Workspace", min_length=1, max_length=120
     )
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     cors_origins: list[str] = Field(
@@ -79,7 +79,7 @@ class Settings(BaseSettings):
             raise ValueError("Storage paths must not be empty.")
 
         if text == ":memory:":
-            raise ValueError("KnowBefore requires persistent storage, not :memory:.")
+            raise ValueError("XATU requires persistent storage, not :memory:.")
 
         path = Path(text).expanduser()
         if not path.is_absolute():

@@ -59,7 +59,7 @@ def _sanitize_value(val: Any) -> Any:
     if isinstance(val, (datetime, date)):
         return val.isoformat()
 
-    # Any mapping-like native object → dict (Relate may return native Maps).
+    # Any mapping-like native object â†’ dict (Relate may return native Maps).
     if hasattr(val, "items") and callable(getattr(val, "items")):
         try:
             return {str(k): _sanitize_value(v) for k, v in val.items()}
@@ -133,7 +133,7 @@ class RelateAdapter:
         self._store_path = Path(store_path).expanduser().resolve()
         self._executor = ThreadPoolExecutor(
             max_workers=1,
-            thread_name_prefix="knowbefore-relate",
+            thread_name_prefix="XATU-relate",
         )
         self._state_lock = Lock()
         self._closed = False

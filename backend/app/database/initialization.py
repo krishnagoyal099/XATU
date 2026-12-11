@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 
 from app.config import Settings
-from app.core.exceptions import KnowBeforeError
+from app.core.exceptions import XATUError
 from app.database.relate_adapter import RelateAdapter
 
 logger = logging.getLogger(__name__)
@@ -15,7 +15,7 @@ def initialize_database(settings: Settings) -> RelateAdapter:
     try:
         settings.upload_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
-        raise KnowBeforeError(
+        raise XATUError(
             f"Cannot create or access uploads directory '{settings.upload_dir}'. "
             "Check filesystem permissions."
         ) from exc

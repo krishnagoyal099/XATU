@@ -40,13 +40,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         except Exception:
             logger.exception(
-                "KnowBefore startup failed. Correct the error before restarting; "
+                "XATU startup failed. Correct the error before restarting; "
                 "no substitute database will be started."
             )
             raise
 
         application.state.database = database
-        logger.info("KnowBefore %s started.", __version__)
+        logger.info("XATU %s started.", __version__)
         try:
             yield
         finally:
@@ -57,7 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 application.state.database = None
 
     application = FastAPI(
-        title="KnowBefore API",
+        title="XATU API",
         description="Organizational knowledge risk intelligence backend.",
         version=__version__,
         lifespan=lifespan,

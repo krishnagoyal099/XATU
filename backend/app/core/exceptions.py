@@ -1,15 +1,15 @@
 
-"""Application-specific exceptions for KnowBefore."""
+"""Application-specific exceptions for XATU."""
 
 
-class KnowBeforeError(Exception):
-    """Base exception for all KnowBefore application errors."""
+class XATUError(Exception):
+    """Base exception for all XATU application errors."""
 
 
 # --- Database ---
 
 
-class DatabaseError(KnowBeforeError):
+class DatabaseError(XATUError):
     """Base database error."""
 
 
@@ -28,7 +28,7 @@ class DatabaseQueryError(DatabaseError):
 # --- Ingestion ---
 
 
-class IngestionError(KnowBeforeError):
+class IngestionError(XATUError):
     """Base ingestion error."""
 
 
@@ -52,5 +52,5 @@ class LLMExtractionError(IngestionError):
     """The LLM ran but returned an invalid or unusable response."""
 
 
-class DocumentNotFoundError(KnowBeforeError):
+class DocumentNotFoundError(XATUError):
     """The requested document does not exist."""

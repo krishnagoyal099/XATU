@@ -4,7 +4,7 @@ from enum import Enum
 
 
 class EntityType(str, Enum):
-    """Allowlist of valid node labels in KnowBefore."""
+    """Allowlist of valid node labels in XATU."""
 
     PERSON = "PERSON"
     PROJECT = "PROJECT"
@@ -19,7 +19,7 @@ class EntityType(str, Enum):
 
 
 class RelationshipType(str, Enum):
-    """Allowlist of valid relationship types in KnowBefore."""
+    """Allowlist of valid relationship types in XATU."""
 
     OWNS = "OWNS"
     KNOWS = "KNOWS"

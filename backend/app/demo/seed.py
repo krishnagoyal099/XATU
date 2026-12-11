@@ -1,6 +1,6 @@
 """Seeding, reset, and the add-backup-evidence demo step.
 
-All operations go through GraphService and RiskService — the schema is never
+All operations go through GraphService and RiskService â€” the schema is never
 bypassed. Deterministic IDs come from the Phase 3 normalizer.
 """
 
@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from app.core.exceptions import KnowBeforeError
+from app.core.exceptions import XATUError
 from app.database.relate_adapter import CypherStatement, RelateAdapter
 from app.demo import sample_data
 from app.models.enums import EntityType, RelationshipType
@@ -27,7 +27,7 @@ from app.services.risk_service import RiskService
 logger = logging.getLogger(__name__)
 
 
-class WorkspaceNotReadyError(KnowBeforeError):
+class WorkspaceNotReadyError(XATUError):
     """Raised when a demo operation cannot proceed from the current state."""
 
 
@@ -413,7 +413,7 @@ def add_backup_evidence(
         confidence=0.95,
     )
 
-    # --- KNOWS: Karan → Payment Reconciliation ------------------------
+    # --- KNOWS: Karan â†’ Payment Reconciliation ------------------------
     knows_edge = gs.add_relationship(
         karan_id,
         RelationshipType.KNOWS,
@@ -422,7 +422,7 @@ def add_backup_evidence(
         confidence=0.95,
     )
 
-    # --- BACKED_UP_BY: Rahul → Karan ----------------------------------
+    # --- BACKED_UP_BY: Rahul â†’ Karan ----------------------------------
     backup_edge = gs.add_relationship(
         rahul_id,
         RelationshipType.BACKED_UP_BY,
@@ -448,7 +448,7 @@ def add_backup_evidence(
     after = len(rs.list_risks())
 
     logger.info(
-        "Add-backup demo: risks %d → %d (removed %d)",
+        "Add-backup demo: risks %d â†’ %d (removed %d)",
         before,
         after,
         recalc.removed,

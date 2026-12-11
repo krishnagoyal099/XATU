@@ -1,8 +1,10 @@
+
 import { useState } from 'react'
 import { Database, KeyRound, Info, RefreshCcw } from 'lucide-react'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
 import ErrorState from '../components/ErrorState'
+import PageHeader from '../components/PageHeader'
 import { useAsync } from '../hooks/useAsync'
 import { api } from '../services/api'
 import Badge from '../components/Badge'
@@ -73,12 +75,11 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="text-2xl font-semibold text-slate-900">Settings</h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Workspace, database, and demo configuration.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Configuration"
+        title="Settings"
+        subtitle="Workspace, database, and demo configuration."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card title="Database status" subtitle="Relate persistent store">
@@ -131,7 +132,7 @@ export default function SettingsPage() {
           <div className="space-y-2 text-sm text-slate-700">
             <div className="flex items-center gap-2">
               <Info className="h-4 w-4 text-slate-400" />
-              <span>Workspace: KnowBefore Workspace</span>
+              <span>Workspace: XATU Workspace</span>
             </div>
             <div className="text-xs text-slate-500">
               Demo data is fictional (Northstar Software Solutions). Seeding is

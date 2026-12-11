@@ -164,7 +164,7 @@ class RiskRecalculateResult(BaseModel):
     total_detected: int
     recalculated_at: str
 
-# --- Ask KnowBefore ---
+# --- Ask XATU ---
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=800)

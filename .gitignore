@@ -12,10 +12,8 @@ htmlcov/
 .env.*
 !.env.example
 
-# Runtime graph stores and uploaded files
-data/relate_store/
+# Runtime scratch / legacy stores (keep data/relate_store/ and data/uploads/ tracked for judges)
 data/phase1_relate_store*
-data/uploads/
 data/*.db
 data/*.db-*
 data/*.json
@@ -24,6 +22,9 @@ data/*.json
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
 
 # Logs
 *.log

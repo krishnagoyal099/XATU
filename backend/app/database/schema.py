@@ -3,11 +3,11 @@
 
 from __future__ import annotations
 
-from app.core.exceptions import KnowBeforeError
+from app.core.exceptions import XATUError
 from app.models.enums import EntityType, RelationshipType
 
 
-class SchemaValidationError(KnowBeforeError):
+class SchemaValidationError(XATUError):
     """Raised when an operation violates the organizational graph schema."""
 
 

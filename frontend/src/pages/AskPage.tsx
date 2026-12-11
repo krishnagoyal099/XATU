@@ -1,6 +1,8 @@
+
 import { FormEvent, useState } from 'react'
 import { Send, FileText } from 'lucide-react'
 import Card from '../components/Card'
+import PageHeader from '../components/PageHeader'
 import Badge from '../components/Badge'
 import Spinner from '../components/Spinner'
 import ErrorState from '../components/ErrorState'
@@ -49,12 +51,11 @@ export default function AskPage() {
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="text-2xl font-semibold text-slate-900">Ask KnowBefore</h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Natural-language questions answered strictly from the knowledge graph, with evidence.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Intelligence"
+        title="Ask XATU"
+        subtitle="Natural-language questions answered strictly from the knowledge graph, with evidence."
+      />
 
       <Card>
         <div className="space-y-3 mb-4">
@@ -75,7 +76,7 @@ export default function AskPage() {
             <input
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about people, systems, projects, or risks…"
+              placeholder="Ask about people, systems, projects, or risksâ€¦"
               className="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <button
@@ -90,7 +91,7 @@ export default function AskPage() {
         </div>
 
         {error && <ErrorState error={error} onRetry={() => void submit(question)} />}
-        {loading && <Spinner label="Interpreting question and querying the graph…" />}
+        {loading && <Spinner label="Interpreting question and querying the graphâ€¦" />}
 
         {!loading && turns.length === 0 && !error && (
           <div className="text-xs text-slate-500 text-center py-6">
@@ -140,9 +141,9 @@ export default function AskPage() {
                             <span className="font-medium">
                               {ev.document_name || ev.document_id || 'document'}
                             </span>
-                            {ev.chunk_id && <span className="text-slate-400">· {ev.chunk_id}</span>}
+                            {ev.chunk_id && <span className="text-slate-400">Â· {ev.chunk_id}</span>}
                             <span className="text-slate-400">
-                              · confidence {Math.round((ev.confidence || 0) * 100)}%
+                              Â· confidence {Math.round((ev.confidence || 0) * 100)}%
                             </span>
                           </div>
                           <p className="text-slate-800 whitespace-pre-wrap">{ev.text}</p>
@@ -155,7 +156,7 @@ export default function AskPage() {
                 {turn.response.notes.length > 0 && (
                   <ul className="mt-2 text-xs text-amber-700">
                     {turn.response.notes.map((n, j) => (
-                      <li key={j}>· {n}</li>
+                      <li key={j}>Â· {n}</li>
                     ))}
                   </ul>
                 )}

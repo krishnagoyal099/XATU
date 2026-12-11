@@ -1,25 +1,33 @@
+@import url('https://rsms.me/inter/inter.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://rsms.me/inter/inter.css');
-
 html {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  -feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 body {
   margin: 0;
-  background-color: #f8fafc;
+  background-color: #fafafc;
   color: #0f172a;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Soft page-decoration blobs (purely visual) */
+.kb-blob {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(64px);
+  z-index: 0;
 }
 
-/* React Flow canvas default background */
-.react-flow__renderer {
-  background: #f8fafc;
-}
+/* Thin elegant scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+.react-flow__renderer { background: #fafafc; }

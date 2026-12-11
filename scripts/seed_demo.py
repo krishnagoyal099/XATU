@@ -24,7 +24,7 @@ from app.demo.seed import seed_demo_workspace  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Seed KnowBefore demo workspace.")
+    parser = argparse.ArgumentParser(description="Seed XATU demo workspace.")
     parser.add_argument(
         "--force",
         action="store_true",

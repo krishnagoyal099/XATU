@@ -1,4 +1,4 @@
-"""Real integration tests for the Ask KnowBefore question engine."""
+"""Real integration tests for the Ask XATU question engine."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -275,7 +275,7 @@ async def test_entity_neighbors_returns_connections(database):
         for r in s.rows
         if r.get("neighbor_name")
     }
-    # Rahul knows and Karan knows → both should appear
+    # Rahul knows and Karan knows â†’ both should appear
     assert "Rahul Sharma" in names
     assert "Karan Patel" in names
 
@@ -322,7 +322,7 @@ async def test_unknown_person_returns_unsupported(database):
 @pytest.mark.integration
 @pytest.mark.asyncio
 async def test_no_evidence_still_answers_honestly(database):
-    """When a dependency exists but has no evidence, we still answer — just note it."""
+    """When a dependency exists but has no evidence, we still answer â€” just note it."""
     gs = GraphService(database)
     rahul = gs.create_or_get_entity(EntityType.PERSON, "Rahul Sharma")
     api = gs.create_or_get_entity(EntityType.SYSTEM, "Payment API")

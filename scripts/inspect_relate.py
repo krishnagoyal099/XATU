@@ -1,5 +1,5 @@
 
-"""KnowBefore — Diagnostic: inspect the installed relate package."""
+"""XATU â€” Diagnostic: inspect the installed relate package."""
 
 import importlib.metadata
 import importlib.util

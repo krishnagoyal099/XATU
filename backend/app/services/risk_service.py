@@ -3,7 +3,7 @@
 
 Deterministic recomputation preserves manually set statuses for still-detected
 risks. Risks whose underlying condition no longer exists are removed (not marked
-resolved automatically — users manage lifecycle via PATCH).
+resolved automatically â€” users manage lifecycle via PATCH).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app.ingestion.normalizer import generate_relationship_id
-from app.core.exceptions import KnowBeforeError
+from app.core.exceptions import XATUError
 from app.database.relate_adapter import CypherStatement, RelateAdapter
 from app.models.enums import RiskStatus
 from app.models.schemas import (
@@ -27,7 +27,7 @@ from app.risks.detector import DetectedRisk, detect_all_risks
 logger = logging.getLogger(__name__)
 
 
-class RiskNotFoundError(KnowBeforeError):
+class RiskNotFoundError(XATUError):
     """Raised when a risk ID does not exist in the graph."""
 
 
@@ -186,7 +186,7 @@ class RiskService:
             "evidence_references": json.dumps(risk.evidence_references),
         }
 
-        # Deterministic relationship id for the AFFECTS edge — matches the
+        # Deterministic relationship id for the AFFECTS edge â€” matches the
         # convention used by GraphService.add_relationship so it is written
         # with the same provenance guarantees.
         affects_edge_id = generate_relationship_id(

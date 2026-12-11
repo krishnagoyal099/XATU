@@ -7,7 +7,7 @@ import logging
 from fastapi import APIRouter, HTTPException, Query, Request
 from starlette.concurrency import run_in_threadpool
 
-from app.core.exceptions import KnowBeforeError
+from app.core.exceptions import XATUError
 from app.demo.seed import (
     WorkspaceNotReadyError,
     add_backup_evidence,
@@ -60,7 +60,7 @@ async def seed_demo(
         )
     except WorkspaceNotReadyError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-    except KnowBeforeError as exc:
+    except XATUError as exc:
         logger.exception("Demo seed failed.")
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 

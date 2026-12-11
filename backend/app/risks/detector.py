@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.database.relate_adapter import RelateAdapter
-from app.ingestion.normalizer import KNOWBEFORE_NAMESPACE
+from app.ingestion.normalizer import XATU_NAMESPACE
 from app.models.enums import EntityType, RiskSeverity, RiskType
 from app.risks.explanations import build_description, build_mitigation
 from app.risks.scoring import (
@@ -40,7 +40,7 @@ class DetectedRisk:
 
 def _generate_risk_id(risk_type: RiskType, entity_id: str) -> str:
     key = f"RISK:{risk_type.value}:{entity_id}"
-    return str(uuid.uuid5(KNOWBEFORE_NAMESPACE, key))
+    return str(uuid.uuid5(XATU_NAMESPACE, key))
 
 
 def _parse_evidence(raw: Any) -> list[dict[str, Any]]:
@@ -135,7 +135,7 @@ def _detect_single_holder_systems(db: RelateAdapter) -> list[DetectedRisk]:
     risks: list[DetectedRisk] = []
     for row in db.query(_QUERY_SYSTEMS_SINGLE_HOLDER):
         if row.get("backup_ids"):
-            continue  # A verified backup prevents this risk (see spec §D).
+            continue  # A verified backup prevents this risk (see spec Â§D).
 
         crit = (row.get("criticality") or "").upper()
         ctx = RiskContext(

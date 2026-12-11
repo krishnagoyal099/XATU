@@ -1,0 +1,23 @@
+.git
+.github
+.venv/
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime data — mounted as a volume, never baked in
+data/
+*.db
+*.log
+
+# Node artifacts (installed inside the build stage)
+frontend/node_modules/
+frontend/dist/
+
+# Secrets
+.env
+backend/.env

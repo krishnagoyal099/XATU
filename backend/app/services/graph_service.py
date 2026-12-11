@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timezone
 from typing import Any
 
-from app.core.exceptions import DatabaseQueryError, KnowBeforeError
+from app.core.exceptions import DatabaseQueryError, XATUError
 from app.database.queries import (
     CHECK_NODE_EXISTS,
     GET_CONNECTING_EDGES,
@@ -56,7 +56,7 @@ def _safe_edge_id(row: dict[str, Any], prefix: str = "") -> str:
     return f"{prefix}{source}-{rel_type}-{target}"
 
 
-class EntityNotFoundError(KnowBeforeError):
+class EntityNotFoundError(XATUError):
     """Raised when an entity ID is not present in the graph."""
 
 

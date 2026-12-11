@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import ReactFlow, {
   Background,
@@ -11,6 +12,7 @@ import ReactFlow, {
 } from 'reactflow'
 import { Search } from 'lucide-react'
 import Card from '../components/Card'
+import PageHeader from '../components/PageHeader'
 import Badge from '../components/Badge'
 import Spinner from '../components/Spinner'
 import ErrorState from '../components/ErrorState'
@@ -139,37 +141,36 @@ export default function GraphPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Knowledge Graph</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Interactive visualization of connected organizational knowledge.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <Search className="h-4 w-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name…"
-              className="pl-8 pr-3 py-2 text-sm rounded-lg border border-slate-200 bg-white w-56 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+      <PageHeader
+        eyebrow="Workspace"
+        title="Knowledge Graph"
+        subtitle="Interactive visualization of connected organizational knowledge."
+        actions={
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <Search className="h-4 w-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name…"
+                className="pl-8 pr-3 py-2 text-sm rounded-lg border border-slate-200 bg-white w-56 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <select
+              value={nodeType}
+              onChange={(e) => setNodeType(e.target.value)}
+              className="py-2 px-3 text-sm rounded-lg border border-slate-200 bg-white"
+            >
+              <option value="">All types</option>
+              {TYPE_FILTERS.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
           </div>
-          <select
-            value={nodeType}
-            onChange={(e) => setNodeType(e.target.value)}
-            className="py-2 px-3 text-sm rounded-lg border border-slate-200 bg-white"
-          >
-            <option value="">All types</option>
-            {TYPE_FILTERS.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-      </header>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4">
         <Card className="p-0">

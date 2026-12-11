@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Reset the KnowBefore workspace: wipe graph data and uploaded files.
+"""Reset the XATU workspace: wipe graph data and uploaded files.
 
 Usage:
     python scripts/reset_demo.py [--yes]
@@ -22,7 +22,7 @@ from app.demo.seed import reset_workspace  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Reset KnowBefore workspace.")
+    parser = argparse.ArgumentParser(description="Reset XATU workspace.")
     parser.add_argument("--yes", action="store_true", help="Skip confirmation.")
     args = parser.parse_args()
 

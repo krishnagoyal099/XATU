@@ -2,6 +2,7 @@
 import { ChangeEvent, useRef, useState } from 'react'
 import { Trash2, Upload, FileText } from 'lucide-react'
 import Card from '../components/Card'
+import PageHeader from '../components/PageHeader'
 import Spinner from '../components/Spinner'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
@@ -86,33 +87,32 @@ export default function DocumentsPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Documents</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Upload organizational documents; extracted entities and relationships feed the graph.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            onChange={onFileChange}
-            className="hidden"
-            accept=".pdf,.docx,.txt,.md,.csv,.json"
-          />
-          <button
-            type="button"
-            disabled={uploading}
-            onClick={() => inputRef.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
-          >
-            <Upload className="h-4 w-4" />
-            {uploading ? 'Uploading…' : 'Upload'}
-          </button>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="Library"
+        title="Documents"
+        subtitle="Upload organizational documents; extracted entities and relationships feed the graph."
+        actions={
+          <div className="flex items-center gap-2">
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              onChange={onFileChange}
+              className="hidden"
+              accept=".pdf,.docx,.txt,.md,.csv,.json"
+            />
+            <button
+              type="button"
+              disabled={uploading}
+              onClick={() => inputRef.current?.click()}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
+            >
+              <Upload className="h-4 w-4" />
+              {uploading ? 'Uploading…' : 'Upload'}
+            </button>
+          </div>
+        }
+      />
 
       {uploadError && (
         <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
