@@ -16,7 +16,6 @@ htmlcov/
 data/phase1_relate_store*
 data/*.db
 data/*.db-*
-data/*.json
 
 # Frontend
 node_modules/

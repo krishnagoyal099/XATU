@@ -4,6 +4,11 @@
 
 XATU connects people, projects, clients, systems, operational processes, architectural decisions, and source documents inside a real embedded [Relate](https://github.com/topics/relate) graph database—surfacing single-point-of-failure knowledge risks, undocumented critical processes, and dependency blast radiuses before someone leaves.
 
+> **Judges:** the repo ships with a pre-seeded Relate store at `data/relate_store/` —
+> start the backend and the demo workspace is already populated. If the store fails
+> to open on your platform, rebuild it in ~10 seconds:
+> `python scripts/reset_demo.py --yes && python scripts/seed_demo.py`
+
 ---
 
 ## Use case
